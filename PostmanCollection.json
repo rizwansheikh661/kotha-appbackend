@@ -1,0 +1,2262 @@
+{
+	"info": {
+		"_postman_id": "7abacbf4-b2b1-4a98-9003-11be0c11adff",
+		"name": "Kotah Backend API Copy",
+		"description": "Postman collection for Kotah backend (auth, children, tasks, rewards)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38958088",
+		"_collection_link": "https://hrms88-0653.postman.co/workspace/KOTAH~c807f2bd-5389-4b26-97b7-ab0d90335fc5/collection/38958088-7abacbf4-b2b1-4a98-9003-11be0c11adff?action=share&source=collection_link&creator=38958088"
+	},
+	"item": [
+		{
+			"name": "Parent",
+			"item": [
+				{
+					"name": "Parent Task",
+					"item": [
+						{
+							"name": "Create Task",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "childId",
+											"value": "{{childId}}",
+											"type": "text"
+										},
+										{
+											"key": "title",
+											"value": "Done Today Home Work",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Tidy up toys and make the bed.",
+											"type": "text"
+										},
+										{
+											"key": "frequency",
+											"value": "daily",
+											"type": "text"
+										},
+										{
+											"key": "coinValue",
+											"value": "100",
+											"type": "text"
+										},
+										{
+											"key": "dueTime",
+											"value": "2025-10-13T10:00:00.000Z",
+											"type": "text"
+										},
+										{
+											"key": "categoryId",
+											"value": "{{categoryId}}",
+											"type": "text"
+										},
+										{
+											"key": "timeOfDay",
+											"value": "morning,evening",
+											"type": "text"
+										},
+										{
+											"key": "requiresParentApproval",
+											"value": "true",
+											"type": "text"
+										},
+										{
+											"key": "allowNextDayCompletion",
+											"value": "false",
+											"type": "text"
+										},
+										{
+											"key": "difficulty",
+											"value": "medium",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/Admin/Downloads/RKST7027.JPG"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/tasks",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"tasks"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Tasks - List Tasks For Parent",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/tasks/parent",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"tasks",
+										"parent"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Tasks - Parent Verify and Award",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"taskId\": \"{{taskId}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/tasks/verify",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"tasks",
+										"verify"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Children Reward List",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/rewards/for-child?childId={{childId}}",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"for-child"
+									],
+									"query": [
+										{
+											"key": "childId",
+											"value": "{{childId}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Categories",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/categories",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"categories"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Auth - Signup",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"firstName\": \"Ankit\",\n  \"lastName\": \"Chouhan\",\n  \"email\": \"ankitn@yopmail.com\",\n  \"password\": \"123456\",\n  \"phone\": \"9074805280\",\n  \"countryCode\": \"91\"\n}"
+								},
+								"url": {
+									"raw": "{{base}}/api/auth/signup",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"signup"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verify OTP",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"ankitchouhan1785@gmail.com\",\n  \"code\": \"0000\"\n}"
+								},
+								"url": {
+									"raw": "{{base}}/api/auth/verify-otp",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"verify-otp"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Auth - Login",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"ankitchouhan1785@gmail.com\",\n  \"password\": \"123456\"\n}\n"
+								},
+								"url": {
+									"raw": "{{local}}/api/auth/login",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Complete Profile",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "address",
+											"value": "Indore",
+											"type": "text"
+										},
+										{
+											"key": "dob",
+											"value": "2000-01-14",
+											"type": "text"
+										},
+										{
+											"key": "gender",
+											"value": "male",
+											"type": "text"
+										},
+										{
+											"key": "roleInFamily",
+											"value": "Head",
+											"type": "text"
+										},
+										{
+											"key": "locations",
+											"value": "[ { \"address\": \"Kenwood Place, Florida\", \"lat\": 0, \"lng\": 0 } ]",
+											"type": "text"
+										},
+										{
+											"key": "avatar",
+											"type": "file",
+											"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+										},
+										{
+											"key": "number",
+											"value": "851805280",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base}}/api/auth/complete-profile",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"complete-profile"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"currentPassword\": \"123457\",\n  \"newPassword\": \"123456\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/auth/change-password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forgate Password",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"ankitchouhan1785@gmail.com\"\n}"
+								},
+								"url": {
+									"raw": "{{local}}/api/auth/forgot-password",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"forgot-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "verify-reset-otp",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"ankitchouhan1785@gmail.com\",\n  \"code\": \"249822\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/auth/verify-reset-otp",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"verify-reset-otp"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reset Password",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"ramram@yopmail.com\",\n  \"code\": \"354865\",\n  \"newPassword\": \"808080\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/auth/reset-password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"reset-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Children",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Ram Chouhan",
+											"type": "text"
+										},
+										{
+											"key": "age",
+											"value": "7",
+											"type": "text"
+										},
+										{
+											"key": "avatar",
+											"type": "file",
+											"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+										},
+										{
+											"key": "samartPhone",
+											"value": "yes",
+											"description": "yes or no enum",
+											"type": "text"
+										},
+										{
+											"key": "gender",
+											"value": "male",
+											"description": "male female enum",
+											"type": "text"
+										},
+										{
+											"key": "type",
+											"value": "child",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/children",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"children"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Faimly Member",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Rakesh Chouhan",
+											"type": "text"
+										},
+										{
+											"key": "age",
+											"value": "14",
+											"type": "text"
+										},
+										{
+											"key": "avatar",
+											"type": "file",
+											"src": "/C:/Users/Admin/Desktop/Screenshot 2025-10-20 000525.jpg"
+										},
+										{
+											"key": "samartPhone",
+											"value": "yes",
+											"description": "yes or no enum",
+											"type": "text"
+										},
+										{
+											"key": "gender",
+											"value": "male",
+											"description": "male female enum",
+											"type": "text"
+										},
+										{
+											"key": "type",
+											"value": "family",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/children",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"children"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Children",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/children",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"children"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get family",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/children/get-listfamily",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"children",
+										"get-listfamily"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get User Profile",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/user/profile",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"user",
+										"profile"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reward",
+					"item": [
+						{
+							"name": "Create Reward",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Reward Notification Check11",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Awarded for great progress",
+											"type": "text"
+										},
+										{
+											"key": "cost",
+											"value": "90",
+											"type": "text"
+										},
+										{
+											"key": "type",
+											"value": "custom",
+											"type": "text"
+										},
+										{
+											"key": "targetChildren",
+											"value": "[\"68f5408d08fd976c04aaf134\"]",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base}}/api/rewards",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"api",
+										"rewards"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rewards List",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/rewards/for-child",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"for-child"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Claims",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/rewards/claims",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"claims"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "approve-claim",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"claimId\": \"6913892d66b31e48093f373e\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/rewards/approve-claim",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"approve-claim"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Rules",
+					"item": [
+						{
+							"name": "Get Rules",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/rules",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rules"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Add Rules",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Daily Step Reward\",\r\n  \"description\": \"Grant points when the child reaches 10,000 steps in a day.\",\r\n  \"type\": \"\",\r\n  \"targetChildren\": [\"693db4e62893ed03c00526c6\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/rules",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rules"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Rules",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": \"6916148a3f3fd880fcdb43e6\",\r\n  \"name\": \"Daily Step Rewards\",\r\n  \"description\": \"Grant points when the child reaches 10,000 steps in a day.\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/rules/update",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rules",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Rules",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": \"6916148a3f3fd880fcdb43e6\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/rules/delete",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rules",
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Challenges",
+					"item": [
+						{
+							"name": "Create Challenges",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "playss",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Read one chapter every day.",
+											"type": "text"
+										},
+										{
+											"key": "categories",
+											"value": "reading,education",
+											"type": "text"
+										},
+										{
+											"key": "totalDays",
+											"value": "7",
+											"type": "text"
+										},
+										{
+											"key": "coinValue",
+											"value": "50",
+											"type": "text"
+										},
+										{
+											"key": "childId",
+											"value": "68f5408d08fd976c04aaf134",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "Update Challenges",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "playssaaaaa",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Read one chapter every day.",
+											"type": "text"
+										},
+										{
+											"key": "categories",
+											"value": "reading,education",
+											"type": "text"
+										},
+										{
+											"key": "totalDays",
+											"value": "7",
+											"type": "text"
+										},
+										{
+											"key": "coinValue",
+											"value": "50",
+											"type": "text"
+										},
+										{
+											"key": "childId",
+											"value": "693db4e62893ed03c00526c6",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+										},
+										{
+											"key": "challengeId",
+											"value": "69653e39284fbffba8fe2423",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "Create Challenges Copy",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "playss",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Read one chapter every day.",
+											"type": "text"
+										},
+										{
+											"key": "categories",
+											"value": "reading,education",
+											"type": "text"
+										},
+										{
+											"key": "totalDays",
+											"value": "7",
+											"type": "text"
+										},
+										{
+											"key": "coinValue",
+											"value": "50",
+											"type": "text"
+										},
+										{
+											"key": "childId",
+											"value": "693db4e62893ed03c00526c6",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/69653caab622b054e3a3d2ab",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"69653caab622b054e3a3d2ab"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "Verify",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"challengeId\": \"69199198d0d81dfe5a1ffdab\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/verify",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"verify"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "Get Challeges",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{parentToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/parent",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"parent"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Dashboard Todo List",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parentToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}/api/tasks/dashboard",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"tasks",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Children",
+			"item": [
+				{
+					"name": "Child Task",
+					"item": [
+						{
+							"name": "Tasks - List Tasks For Child",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{kotah}}/api/tasks/child",
+									"host": [
+										"{{kotah}}"
+									],
+									"path": [
+										"api",
+										"tasks",
+										"child"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Tasks - Child Complete Task",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"taskId\": \"694ecacef523de2380f009f1\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/tasks/complete",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"tasks",
+										"complete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reward",
+					"item": [
+						{
+							"name": "Claims",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/rewards/claims",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"claims"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rewards List",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{local}}/api/rewards/for-child",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"for-child"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rewards Claim",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"rewardId\": \"{{rewardId}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/rewards/claim",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"rewards",
+										"claim"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Challenges",
+					"item": [
+						{
+							"name": "progress",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"challengeId\": \"69199198d0d81dfe5a1ffdab\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/progress",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"progress"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "complete",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"challengeId\": \"69199198d0d81dfe5a1ffdab\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/complete",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"complete"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "Get Challeges",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Read a Book",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Read one chapter every day.",
+											"type": "text"
+										},
+										{
+											"key": "categories",
+											"value": "reading,education",
+											"type": "text"
+										},
+										{
+											"key": "totalDays",
+											"value": "7",
+											"type": "text"
+										},
+										{
+											"key": "coinValue",
+											"value": "50",
+											"type": "text"
+										},
+										{
+											"key": "child",
+											"value": "653a1b2c3d4e5f6789012345",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/path/to/your/image.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/child",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"child"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						},
+						{
+							"name": "dashboard",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{childToken}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Read a Book",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Read one chapter every day.",
+											"type": "text"
+										},
+										{
+											"key": "categories",
+											"value": "reading,education",
+											"type": "text"
+										},
+										{
+											"key": "totalDays",
+											"value": "7",
+											"type": "text"
+										},
+										{
+											"key": "coinValue",
+											"value": "50",
+											"type": "text"
+										},
+										{
+											"key": "child",
+											"value": "653a1b2c3d4e5f6789012345",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/path/to/your/image.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{local}}/api/challenges/dashboard",
+									"host": [
+										"{{local}}"
+									],
+									"path": [
+										"api",
+										"challenges",
+										"dashboard"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST http://localhost:3000/api/challenges \\\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" \\\n  -F \"title=Read a Book\" \\\n  -F \"description=Read one chapter every day.\" \\\n  -F \"categories=reading,education\" \\\n  -F \"totalDays=7\" \\\n  -F \"coinValue=50\" \\\n  -F \"child=653a1b2c3d4e5f6789012345\" \\\n  -F \"image=@/path/to/your/image.jpg\""
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Child Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"TEWNM3\"\n//   \"fcmToken\": \"c3zqFTDaSjyvpwW5HWcuYg:APA91bGpxmsgLcDg1iTXX5PZ-5A1YStApgxMfR8KJC1rK8y9Hal9260eHxCo3zt8sTHv-qOodnLHgsx55nI3PGrY-Kj00Sxoeq_dAtHnYrp72RngAXp5Ruc\"\n}"
+						},
+						"url": {
+							"raw": "{{local}}/api/children/login-by-code",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"children",
+								"login-by-code"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dashboard Todo List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{childToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}/api/tasks/dashboard",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"tasks",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Rules",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{childToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}/api/children/rules",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"children",
+								"rules"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "family-list",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{childToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}/api/children/me/family-list",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"children",
+								"me",
+								"family-list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Category",
+			"item": [
+				{
+					"name": "Add Category ",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parentToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+								},
+								{
+									"key": "description",
+									"value": "Check Categry",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "Static Website",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{local}}/api/categories",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Category  Copy",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parentToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/Admin/Pictures/Screenshot 2025-10-11 114657.jpg"
+								},
+								{
+									"key": "description",
+									"value": "Check Categryssss",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "base",
+									"type": "text"
+								},
+								{
+									"key": "id",
+									"value": "6963af4f9d6fd37c4248519e",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{local}}/api/categories",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get categories",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parentToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}/api/categories",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{parentToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "id",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{local}}/api/categories?id=6963b61acd9a1cf52771aba3",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"categories"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "6963b61acd9a1cf52771aba3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Member",
+			"item": [
+				{
+					"name": "Get family Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{familyToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}/api/children/me",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"children",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Member",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"A8ZKQ7\"\n}"
+						},
+						"url": {
+							"raw": "{{local}}/api/faimly/login-by-code",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"faimly",
+								"login-by-code"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notification",
+			"item": [
+				{
+					"name": "Mark Read All",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaGlsZElkIjoiNjkzZGI0ZTYyODkzZWQwM2MwMDUyNmM2IiwicGFyZW50SWQiOiI2OTM4NjEzYWJmZmUzYTJiMmFkZWUzM2EiLCJyb2xlIjoiY2hpbGQiLCJpYXQiOjE3NjY3NjgzNTgsImV4cCI6MTc2NzM3MzE1OH0.hzAxQGHPVxF7Y8htHgDB21HMrvY9luGcFz8AYJgsQoI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{local}}/api/notifications/mark-all-read",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"notifications",
+								"mark-all-read"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Notification",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTM4NjEzYWJmZmUzYTJiMmFkZWUzM2EiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2Njc3MDE1N30.-8jy9OnG6KxblXon_r6B-3AogiRXIHvSBP11nPNX2kY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{local}}/api/notifications",
+							"host": [
+								"{{local}}"
+							],
+							"path": [
+								"api",
+								"notifications"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base}}/health",
+					"host": [
+						"{{base}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Terms",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base}}/terms",
+					"host": [
+						"{{base}}"
+					],
+					"path": [
+						"terms"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Parent&Child List",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTM4NjEzYWJmZmUzYTJiMmFkZWUzM2EiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2NTcyOTk1MH0.Fh-tLZ7FGnPt07AZwU21PKPjSfC-9DzAXQT2lExwAKE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{local}}/api/children/parent-or-children",
+					"host": [
+						"{{local}}"
+					],
+					"path": [
+						"api",
+						"children",
+						"parent-or-children"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Graph Api Parent Side",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTM4NjEzYWJmZmUzYTJiMmFkZWUzM2EiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2Njc3MTYzOH0.HnfvNAEGmqRSC8Keg6v6Hsllpl0xC42RGCjnoIe2R_0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{local}}/api/stats?childId=693db4e62893ed03c00526c6",
+					"host": [
+						"{{local}}"
+					],
+					"path": [
+						"api",
+						"stats"
+					],
+					"query": [
+						{
+							"key": "childId",
+							"value": "693db4e62893ed03c00526c6"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Graph Api Child Side",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTM4NjEzYWJmZmUzYTJiMmFkZWUzM2EiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2Njc3MTYzOH0.HnfvNAEGmqRSC8Keg6v6Hsllpl0xC42RGCjnoIe2R_0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{local}}/api/stats?childId=693db4e62893ed03c00526c6",
+					"host": [
+						"{{local}}"
+					],
+					"path": [
+						"api",
+						"stats"
+					],
+					"query": [
+						{
+							"key": "childId",
+							"value": "693db4e62893ed03c00526c6"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Holidays",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{kotah}}/api/holidays",
+					"host": [
+						"{{kotah}}"
+					],
+					"path": [
+						"api",
+						"holidays"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "kotah",
+			"value": "https://kotah-backend.onrender.com"
+		},
+		{
+			"key": "parentToken",
+			"value": ""
+		},
+		{
+			"key": "childToken",
+			"value": ""
+		},
+		{
+			"key": "childId",
+			"value": ""
+		},
+		{
+			"key": "taskId",
+			"value": ""
+		},
+		{
+			"key": "rewardId",
+			"value": ""
+		},
+		{
+			"key": "local",
+			"value": ""
+		},
+		{
+			"key": "categoryId",
+			"value": ""
+		},
+		{
+			"key": "familyToken",
+			"value": ""
+		},
+		{
+			"key": "base",
+			"value": ""
+		},
+		{
+			"key": "baseUrl",
+			"value": ""
+		}
+	]
+}
